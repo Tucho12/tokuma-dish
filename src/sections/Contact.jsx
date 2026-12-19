@@ -1,6 +1,7 @@
 import {
   CalendarDays,
   Clock,
+  ExternalLink,
   MapPin,
   MessageCircle,
   Phone,
@@ -10,11 +11,12 @@ import {
   PHONE_LINK,
   WHATSAPP_LINK,
 } from "../data/contact";
-const MAP_LINK =
-  "https://www.google.com/maps/search/?api=1&query=Yabelo+Borana+Oromia+Ethiopia";
+const CONTACT_LOCATION = "Negelle Borana, Oromia, Ethiopia";
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_LOCATION)}`;
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT_LOCATION)}&output=embed`;
 
 const details = [
-  { icon: MapPin, label: "Yabelo, Borana, Oromia, Ethiopia." },
+  { icon: MapPin, label: "Negelle Borana, Oromia, Ethiopia." },
   { icon: Phone, label: PHONE_DISPLAY, href: PHONE_LINK },
   {
     icon: MessageCircle,
@@ -25,140 +27,88 @@ const details = [
 ];
 
 const actionClass = `
-  group flex w-full items-center gap-3 rounded-full bg-forest
-  px-6 py-3.5 text-sm font-semibold text-cream
+  group flex min-w-0 w-full items-center justify-center gap-2.5 rounded-xl bg-forest
+  px-4 py-3.5 text-center text-sm font-semibold text-white
   shadow-[0_8px_18px_rgba(1,51,40,0.28)]
   transition duration-300 hover:-translate-y-0.5 hover:bg-[#024b3a]
+  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+  focus-visible:outline-copper
 `;
-
-/* Stylised map: soft base, green park area, yellow roads */
-function MapArt() {
-  return (
-    <svg
-      viewBox="0 0 400 200"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      className="absolute inset-0 h-full w-full"
-    >
-      <rect width="400" height="200" fill="#E9E5DA" />
-
-      {/* green area */}
-      <path d="M232 210 C250 150 330 138 410 112 L410 210Z" fill="#CFE2B5" />
-      <path d="M-10 -10 L90 -10 C70 20 30 30 -10 24Z" fill="#DCE8C6" />
-
-      {/* minor streets */}
-      <g stroke="#F6F2E8" strokeWidth="3" fill="none" strokeLinecap="round">
-        <path d="M-10 100 L410 150" />
-        <path d="M60 -10 L90 210" />
-        <path d="M210 -10 L250 210" />
-        <path d="M350 -10 L370 210" />
-        <path d="M-10 175 C100 165 180 190 300 176" />
-      </g>
-
-      {/* main roads */}
-      <g fill="none" strokeLinecap="round">
-        <path
-          d="M-10 142 C80 122 140 92 230 72 S360 40 420 18"
-          stroke="#E6CB74"
-          strokeWidth="9"
-        />
-        <path
-          d="M-10 142 C80 122 140 92 230 72 S360 40 420 18"
-          stroke="#F6E6A6"
-          strokeWidth="5.5"
-        />
-        <path
-          d="M120 -10 C130 60 150 120 140 210"
-          stroke="#fff"
-          strokeWidth="5"
-        />
-        <path
-          d="M300 -10 C290 60 310 120 332 210"
-          stroke="#F4E7B0"
-          strokeWidth="5"
-        />
-        <path d="M-10 58 C100 70 200 40 410 92" stroke="#fff" strokeWidth="4" />
-      </g>
-    </svg>
-  );
-}
+const actionStyle = { color: "#fff" };
 
 export default function Contact({ onBook }) {
   return (
-    /* Forest background shows behind the rounded bottom corners */
     <section id="contact" className="bg-forest">
-      <div className="rounded-b-[34px] bg-[#F7EFE6] pb-12 pt-6 shadow-[0_16px_30px_rgba(0,0,0,0.25)] md:rounded-b-[48px] md:pb-14">
+      <div className="rounded-b-[30px] bg-[#F7EFE6] pb-10 pt-8 shadow-[0_16px_30px_rgba(0,0,0,0.2)] sm:rounded-b-[40px] sm:pb-12 md:pb-14">
         <div className="container">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-0">
-            {/* Details */}
-            <div className="lg:w-[36%] lg:shrink-0 lg:border-r lg:border-copper/50 lg:pr-8">
-              <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-charcoal sm:text-[26px]">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)_minmax(220px,0.75fr)] xl:items-center">
+            <div className="min-w-0 rounded-2xl border border-forest/10 bg-white/65 p-5 shadow-[0_8px_24px_rgba(16,12,13,0.06)] sm:p-6">
+              <h2 className="font-heading text-xl font-bold uppercase tracking-tight text-charcoal sm:text-2xl">
                 Let’s Get You Connected.
               </h2>
 
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-5 space-y-3.5">
                 {details.map(({ icon: Icon, label, href }) => (
                   <li
                     key={label}
-                    className="flex items-center gap-3 text-sm text-charcoal"
+                    className="flex min-w-0 items-center gap-3 text-sm leading-snug text-charcoal"
                   >
-                    <Icon
-                      className="shrink-0 text-charcoal"
-                      size={19}
-                      strokeWidth={2.2}
-                    />
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#F7EFE6] text-forest">
+                      <Icon size={17} strokeWidth={2.1} />
+                    </span>
                     {href ? (
                       <a
                         href={href}
-                        className="transition-colors hover:text-[#C4622D]"
+                        className="min-w-0 wrap-break transition-colors hover:text-[#C4622D]"
                       >
                         {label}
                       </a>
                     ) : (
-                      <span>{label}</span>
+                      <span className="min-w-0">{label}</span>
                     )}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Map */}
-            <a
-              href={MAP_LINK}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open Yabelo on Google Maps"
+            <div
               className="
-                relative block h-44 overflow-hidden rounded-2xl
-                shadow-[0_8px_22px_rgba(16,12,13,0.14)]
-                transition-shadow duration-300 hover:shadow-[0_12px_28px_rgba(16,12,13,0.22)]
-                lg:mx-8 lg:h-33 lg:flex-1
+                group relative isolate h-60 min-w-0 overflow-hidden rounded-2xl
+                border border-forest/10 bg-[#E9E5DA] shadow-[0_10px_28px_rgba(16,12,13,0.14)]
+                sm:h-72 xl:h-80
               "
             >
-              <MapArt />
-
-              {/* Pin + label */}
-              <div className="absolute left-1/2 top-1/2 flex translate-x-[58%] -translate-y-1/2 items-center gap-1">
-                <svg
-                  viewBox="0 0 32 40"
-                  className="h-9 w-7 drop-shadow-md"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M16 0C7.2 0 0 7 0 15.6 0 27 16 40 16 40s16-13 16-24.4C32 7 24.8 0 16 0Z"
-                    fill="#100C0D"
-                  />
-                  <circle cx="16" cy="15" r="6" fill="#E3DCD2" />
-                </svg>
-                <span className="rounded-md bg-forest px-3 py-1 font-heading text-base font-bold text-[#E8D8B8] shadow-md">
-                  Yabelo
+              <iframe
+                title="Google Maps showing Negelle Borana, Oromia, Ethiopia"
+                src={MAP_EMBED}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-forest/15 to-transparent" />
+              <div className="absolute left-3 right-3 top-3 flex items-start justify-between gap-2 sm:left-4 sm:right-4 sm:top-4">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-xs font-bold text-forest shadow-md sm:text-sm">
+                  <MapPin size={16} />
+                  Negelle Borana
                 </span>
+                <a
+                  href={MAP_LINK}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-forest text-cream shadow-md transition-colors hover:bg-[#024b3a] sm:w-auto sm:gap-2 sm:px-3"
+                  aria-label="Open Negelle Borana in Google Maps"
+                >
+                  <ExternalLink size={16} />
+                  <span className="hidden text-xs font-semibold sm:inline">
+                    Open map
+                  </span>
+                </a>
               </div>
-            </a>
+            </div>
 
-            {/* Actions */}
-            <div className="flex w-full flex-col gap-3 sm:mx-auto sm:max-w-xs lg:w-[24%] lg:max-w-none lg:shrink-0 lg:pl-0">
-              <a href={PHONE_LINK} className={actionClass}>
+            <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3 md:col-span-2 xl:col-span-1 xl:grid-cols-1">
+              <a href={PHONE_LINK} className={actionClass} style={actionStyle}>
                 <Phone size={19} />
                 Call Us
               </a>
@@ -168,12 +118,18 @@ export default function Contact({ onBook }) {
                 target="_blank"
                 rel="noreferrer"
                 className={actionClass}
+                style={actionStyle}
               >
                 <MessageCircle size={19} />
                 Chat on WhatsApp
               </a>
 
-              <button type="button" onClick={onBook} className={actionClass}>
+              <button
+                type="button"
+                onClick={onBook}
+                className={actionClass}
+                style={actionStyle}
+              >
                 <CalendarDays size={19} />
                 Book a Service
               </button>

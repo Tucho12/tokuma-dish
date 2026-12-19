@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import Navbar from "./components/Navbar";
 import BookingModal from "./components/BookingModal";
@@ -16,6 +16,44 @@ function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const openBooking = useCallback(() => setBookingOpen(true), []);
   const closeBooking = useCallback(() => setBookingOpen(false), []);
+
+  useEffect(() => {
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    if (!revealItems.length) return undefined;
+
+    const showAll = () => {
+      revealItems.forEach((item) => item.classList.add("is-revealed"));
+    };
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      showAll();
+      return undefined;
+    }
+
+    const root = document.documentElement;
+    root.classList.add("reveal-ready");
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          currentObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => {
+      observer.disconnect();
+      root.classList.remove("reveal-ready");
+    };
+  }, []);
 
   return (
     <>

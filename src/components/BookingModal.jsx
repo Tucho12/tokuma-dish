@@ -3,7 +3,6 @@ import {
   ArrowRight,
   LocateFixed,
   MapPin,
-  MessageCircle,
   X,
 } from "lucide-react";
 import { WHATSAPP_NUMBER } from "../data/contact";
@@ -17,10 +16,9 @@ const serviceOptions = [
 ];
 
 export default function BookingModal({ isOpen, onClose }) {
-  const [locationMode, setLocationMode] = useState("manual");
+  const [locationMode, setLocationMode] = useState("gps");
   const [submitStatus, setSubmitStatus] = useState("");
   const [submitTone, setSubmitTone] = useState("");
-  const [whatsAppUrl, setWhatsAppUrl] = useState("");
   const { coordinates, loading, error, requestLocation, clearLocation } =
     useGeolocation();
 
@@ -32,6 +30,10 @@ export default function BookingModal({ isOpen, onClose }) {
       if (event.key === "Escape") onClose();
     };
 
+    setLocationMode("gps");
+    setSubmitStatus("");
+    setSubmitTone("");
+    clearLocation();
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
 
@@ -39,7 +41,7 @@ export default function BookingModal({ isOpen, onClose }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, clearLocation]);
 
   if (!isOpen) return null;
 
@@ -47,7 +49,6 @@ export default function BookingModal({ isOpen, onClose }) {
     setLocationMode(mode);
     setSubmitStatus("");
     setSubmitTone("");
-    setWhatsAppUrl("");
     if (mode === "manual") clearLocation();
   };
 
@@ -55,7 +56,6 @@ export default function BookingModal({ isOpen, onClose }) {
     event.preventDefault();
     setSubmitStatus("");
     setSubmitTone("");
-    setWhatsAppUrl("");
 
     const formData = new FormData(event.currentTarget);
     const customer = String(formData.get("customer") ?? "").trim();
@@ -70,11 +70,10 @@ export default function BookingModal({ isOpen, onClose }) {
       return;
     }
 
-    const locationQuery =
+    const location =
       locationMode === "gps"
-        ? `${coordinates.latitude},${coordinates.longitude}`
+        ? `https://www.google.com/maps/search/?api=1&query=${coordinates.latitude},${coordinates.longitude}`
         : manualLocation;
-    const locationLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(locationQuery)}`;
 
     const message = [
       "TOKUMA DISH — NEW BOOKING REQUEST",
@@ -82,23 +81,13 @@ export default function BookingModal({ isOpen, onClose }) {
       `Customer: ${customer}`,
       `Phone: ${phone}`,
       `Service: ${service}`,
-      `Location: ${locationLink}`,
+      `Location: ${location}`,
       `Additional information: ${additionalInfo || "None"}`,
       "",
       "Please contact the customer to confirm the service.",
     ].join("\n");
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    setWhatsAppUrl(url);
-
-    const whatsappWindow = window.open(url, "_blank");
-    if (whatsappWindow) {
-      whatsappWindow.opener = null;
-      setSubmitStatus("WhatsApp opened with your request. Press Send in WhatsApp to submit it.");
-      setSubmitTone("success");
-    } else {
-      setSubmitStatus("Your browser blocked the new tab. Use the WhatsApp link below.");
-      setSubmitTone("error");
-    }
+    window.location.assign(url);
   };
 
   const formattedCoordinates = coordinates
@@ -121,7 +110,6 @@ export default function BookingModal({ isOpen, onClose }) {
         <header className="booking-dialog-header">
           <div>
             <h2 id="booking-title">Book a Technician</h2>
-            <p>Fill in your details and request our service.</p>
           </div>
           <div className="booking-header-actions">
             <img
@@ -179,9 +167,6 @@ export default function BookingModal({ isOpen, onClose }) {
 
               <div className="booking-field booking-field-wide">
                 <span>Customer location</span>
-                <p className="booking-hint">
-                  You can book for yourself or another person.
-                </p>
                 <div className="booking-location-options">
                   <label className={locationMode === "gps" ? "selected" : ""}>
                     <input
@@ -192,7 +177,7 @@ export default function BookingModal({ isOpen, onClose }) {
                       onChange={() => selectLocationMode("gps")}
                     />
                     <LocateFixed size={17} />
-                    Use current location (GPS)
+                    Current location
                   </label>
                   <label className={locationMode === "manual" ? "selected" : ""}>
                     <input
@@ -203,7 +188,7 @@ export default function BookingModal({ isOpen, onClose }) {
                       onChange={() => selectLocationMode("manual")}
                     />
                     <MapPin size={17} />
-                    Enter location manually
+                    Enter manually
                   </label>
                 </div>
               </div>
@@ -256,18 +241,6 @@ export default function BookingModal({ isOpen, onClose }) {
               >
                 {submitStatus}
               </p>
-            )}
-
-            {whatsAppUrl && (
-              <a
-                className="booking-whatsapp-link"
-                href={whatsAppUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <MessageCircle size={18} />
-                Continue to WhatsApp
-              </a>
             )}
 
             <button type="submit" className="booking-submit">

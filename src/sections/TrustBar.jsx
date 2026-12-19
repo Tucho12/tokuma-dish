@@ -46,6 +46,8 @@ export default function TrustBar() {
           return (
             <div
               key={item.title}
+              data-reveal="fade-up"
+              data-reveal-delay={index}
               className={`
                 flex items-center justify-center
                 gap-2 md:gap-4

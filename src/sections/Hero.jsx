@@ -7,7 +7,7 @@ export default function Hero({ onBook }) {
       <div className="hero-image" aria-hidden="true" />
 
       <div className="hero-content container">
-        <div className="hero-copy">
+        <div className="hero-copy" data-reveal="fade-up">
           <h1>
             Reliable Satellite
             <br />

@@ -35,11 +35,11 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-[#F7EFE6] py-10 md:py-14">
+    <section id="how-it-works" className="bg-[#F7EFE6] pb-10 pt-0 md:pb-14">
       <div className="container">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-0">
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:gap-0">
           {/* Intro */}
-          <div className="lg:w-[27%] lg:shrink-0 lg:border-r lg:border-copper/40 lg:pr-8">
+          <div className="text-center xl:w-[27%] xl:shrink-0 xl:border-r xl:border-copper/40 xl:pr-8 xl:text-left">
             <span className="font-heading text-sm font-bold uppercase tracking-wide text-[#C4622D]">
               How It Works
             </span>
@@ -50,7 +50,7 @@ export default function HowItWorks() {
               Four Simple Steps.
             </h2>
 
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-2 flex items-center justify-center gap-2 xl:justify-start">
               <span className="h-px w-6 bg-[#C4622D]" />
               <span className="text-xs font-semibold text-charcoal">
                 Fast. Easy. Reliable.
@@ -59,11 +59,11 @@ export default function HowItWorks() {
           </div>
 
           {/* Steps */}
-          <ol className="grid flex-1 grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          <ol className="grid flex-1 grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-0">
             {steps.map(({ number, icon: Icon, title, description }, i) => (
               <li
                 key={number}
-                className="relative flex flex-col items-center text-center lg:px-5"
+                className="relative flex flex-col items-center text-center sm:px-3 xl:px-5"
               >
                 {/* number + icon */}
                 <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ export default function HowItWorks() {
                     aria-hidden="true"
                     size={28}
                     strokeWidth={1.4}
-                    className="absolute right-0 top-4 hidden translate-x-1/2 text-copper lg:block"
+                    className="absolute right-0 top-4 hidden translate-x-1/2 text-copper xl:block"
                   />
                 )}
               </li>
