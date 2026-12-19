@@ -1,8 +1,9 @@
 import { MapPin, MessageCircle, Phone } from "lucide-react";
-
-/* ⚠️ Replace with the real number */
-const PHONE_DISPLAY = "+251 9XX XXX XXX";
-const WHATSAPP_LINK = "https://wa.me/2519XXXXXXXX";
+import {
+  PHONE_DISPLAY,
+  PHONE_LINK,
+  WHATSAPP_LINK,
+} from "../data/contact";
 
 const quickLinks = [
   { label: "Home", href: "#home" },
@@ -110,6 +111,18 @@ export default function Footer() {
                   <MapPin size={16} fill="currentColor" strokeWidth={1.5} />
                 </span>
                 <span>Yabelo, Borana, Oromia, Ethiopia.</span>
+              </li>
+
+              <li>
+                <a
+                  href={PHONE_LINK}
+                  className="flex items-center gap-3 text-[11.5px] text-white/95 transition-colors hover:text-copper"
+                >
+                  <span className="grid size-6.5 shrink-0 place-items-center rounded-full bg-white text-forest">
+                    <Phone size={14} />
+                  </span>
+                  <span>Call: {PHONE_DISPLAY}</span>
+                </a>
               </li>
 
               <li>

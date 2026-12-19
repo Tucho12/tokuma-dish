@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X, Phone, CalendarDays } from "lucide-react";
+import { PHONE_LINK } from "../data/contact";
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -64,7 +65,7 @@ export default function Navbar({ onBook }) {
             <span>Book a Technician</span>
           </button>
 
-          <a className="btn btn-green" href="#contact">
+          <a className="btn btn-green" href={PHONE_LINK}>
             <Phone size={18} />
             <span>Call Now</span>
           </a>

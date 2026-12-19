@@ -1,4 +1,5 @@
 import { ArrowRight, CalendarDays, Phone } from "lucide-react";
+import { PHONE_LINK } from "../data/contact";
 
 export default function Hero({ onBook }) {
   return (
@@ -29,7 +30,7 @@ export default function Hero({ onBook }) {
               <ArrowRight size={16} />
             </button>
 
-            <a href="#contact" className="btn btn-outline">
+            <a href={PHONE_LINK} className="btn btn-outline">
               <Phone size={18} />
               <span>Call Us Now</span>
             </a>

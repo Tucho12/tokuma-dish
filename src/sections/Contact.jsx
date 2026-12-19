@@ -5,11 +5,11 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-
-/* ⚠️ Replace with the real numbers */
-const PHONE_DISPLAY = "+251 9XX XXX XXX";
-const PHONE_LINK = "tel:+2519XXXXXXXX";
-const WHATSAPP_LINK = "https://wa.me/2519XXXXXXXX";
+import {
+  PHONE_DISPLAY,
+  PHONE_LINK,
+  WHATSAPP_LINK,
+} from "../data/contact";
 const MAP_LINK =
   "https://www.google.com/maps/search/?api=1&query=Yabelo+Borana+Oromia+Ethiopia";
 
