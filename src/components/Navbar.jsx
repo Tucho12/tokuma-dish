@@ -30,7 +30,7 @@ export default function Navbar({ onBook }) {
             <img
               src="/logo.png"
               alt="Tokuma Dish"
-              className="h-12 w-18 shrink-0 object-contain sm:h-14 sm:w-21"
+              className="h-12 w-18 shrink-0 object-contain sm:h-14 sm:w-21 max-[400px]:h-[clamp(2rem,12vw,3rem)] max-[400px]:w-[clamp(3rem,18vw,4.5rem)]"
             />
           </a>
 
