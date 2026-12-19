@@ -70,10 +70,11 @@ export default function BookingModal({ isOpen, onClose }) {
       return;
     }
 
-    const location =
+    const locationQuery =
       locationMode === "gps"
-        ? `GPS: ${coordinates.latitude.toFixed(5)}, ${coordinates.longitude.toFixed(5)}`
+        ? `${coordinates.latitude},${coordinates.longitude}`
         : manualLocation;
+    const locationLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(locationQuery)}`;
 
     const message = [
       "TOKUMA DISH — NEW BOOKING REQUEST",
@@ -81,7 +82,7 @@ export default function BookingModal({ isOpen, onClose }) {
       `Customer: ${customer}`,
       `Phone: ${phone}`,
       `Service: ${service}`,
-      `Location: ${location}`,
+      `Location: ${locationLink}`,
       `Additional information: ${additionalInfo || "None"}`,
       "",
       "Please contact the customer to confirm the service.",
